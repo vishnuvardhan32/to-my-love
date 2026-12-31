@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Angel ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ffb6c9,#ffeaf0);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #a52a55;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 35px #d96a8a55;
+}
+
+.heart { font-size: 55px; }
+
+h1 { font-size: 29px; }
+
+p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.promise {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 18px 0;
+}
+
+button {
+  border: none;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff4f87;
+  color: white;
+}
+
+#no {
+  background: #eee;
+  color: #555;
+}
+
+#message {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="heart">❤️🥺❤️ To My Love, AASRITHA 💖</div>
+
+<h1>I'm Sorry, Nanna...</h1>
+
+<p>
+My dear Nanna, I don't know how to express
+everything in my heart, but I want you to
+know one thing...
+</p>
+
+<p>
+<strong>I LOVE YOU, AND I DON'T WANT TO LOSE YOU.</strong>
+</p>
+
+<div class="promise">
+
+<h3>Some promises from my heart 💗</h3>
+
+<p>
+🥺 Please forgive me, Nanna. I honestly never
+want to hurt you.</p>
+
+<p>
+❤️ I want you to be with me forever.
+Not just for today, but for every tomorrow.</p>
+
+<p>
+🫶 I promise to take good care of you,
+respect you and stand beside you.</p>
+
+<p>
+💖 I will never devalue you or make you
+feel that you are less important in my life.</p>
+
+<p>
+🌹 I want to see your smile every day
+and be the reason behind your happiness.</p>
+
+<p>
+🤗 No matter how difficult life gets,
+I want us to face it together.</p>
+
+</div>
+
+<h2>You are my angel, Nanna. 😇</h2>
+
+<p>
+I'm saying all this honestly, from the bottom
+of my heart. I don't promise to be perfect,
+but I promise to keep learning, understanding
+and becoming better for us.
+</p>
+
+<h2>Will you stay with me forever? 💍❤️</h2>
+
+<button id="yes" onclick="sayYes()">YES, FOREVER ❤️</button>
+
+<button id="no" onclick="sayNo()">NO 🙈</button>
+
+<div id="message"></div>
+
+<p style="font-size:13px;color:#d47794">
+Made with all my love, just for you. ❤️
+</p>
+
+</div>
+
+<script>
+
+function sayNo() {
+  const btn = document.getElementById("no");
+  const message = document.getElementById("message");
+
+  btn.style.position = "fixed";
+  btn.style.left = Math.max(10,Math.random()*70) + "%";
+  btn.style.top = Math.max(10,Math.random()*75) + "%";
+
+  message.innerHTML =
+  "Please don't say that, my angel! 🥺💗<br>" +
+  "At least let me make you smile once! ❤️";
+}
+
+function sayYes() {
+  document.querySelector(".card").innerHTML = `
+    <div class="heart">💖💍🥹💖</div>
+    <h1>My Happiest Moment!!</h1>
+    <h2>You said YES, Nanna! ❤️</h2>
+    <p>
+    I wish I could hug you right now
+    and tell you how much you mean to me.
+    </p>
+    <p>
+    Thank you for giving us a chance.
+    I want to make you smile, care for you,
+    respect you and love you every single day.
+    </p>
+    <h2>Be my angel forever! 😇</h2>
+    <h1>I LOVE YOU SO MUCH! ❤️</h1>
+    <div class="heart">😘❤️💍❤️😘</div>
+  `;
+
+  document.body.style.background =
+  "linear-gradient(135deg,#ff8fb1,#ffe1eb)";
+}
+
+</script>
+
+</body>
+</html>
