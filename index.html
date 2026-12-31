@@ -1,193 +1,262 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Angel ❤️</title>
-
+<title>For Aasritha ❤️</title>
 <style>
-* { box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg,#ffb6c9,#ffeaf0);
-  font-family: Arial, sans-serif;
+  padding: 24px 18px;
+  background: linear-gradient(160deg, #ffc4d6 0%, #ff9dbb 50%, #f77fa6 100%) fixed;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: #7d2448;
   text-align: center;
-  color: #a52a55;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
+/* Floating hearts */
+#hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#hearts svg {
+  position: absolute;
+  top: 100%;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  from { transform: translate(0, 0) rotate(-12deg); }
+  50%  { transform: translate(28px, -60vh) rotate(12deg); }
+  to   { transform: translate(0, -125vh) rotate(-12deg); }
+}
+
+/* Card */
 .card {
-  background: white;
-  padding: 30px 22px;
-  border-radius: 25px;
-  width: 90%;
-  max-width: 430px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 35px #d96a8a55;
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 34px 26px 28px;
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 30px;
+  box-shadow: 0 18px 50px rgba(160, 40, 90, 0.28);
 }
-
-.heart { font-size: 55px; }
-
-h1 { font-size: 29px; }
-
-p {
-  font-size: 16px;
-  line-height: 1.8;
+.big-heart { width: 68px; fill: #ff4f87; animation: beat 1.3s ease-in-out infinite; }
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.14); }
 }
+.to { margin-top: 10px; font-size: 17px; color: #b0476f; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: clamp(42px, 12vw, 58px); font-style: italic; line-height: 1.15; color: #e23670; }
+h2 { font-size: clamp(22px, 6vw, 27px); line-height: 1.3; }
+.text { margin: 14px auto 24px; max-width: 350px; font-size: 17px; line-height: 1.65; }
 
-.promise {
-  background: #fff0f5;
-  border-radius: 15px;
-  padding: 15px;
-  margin: 18px 0;
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
 }
-
 button {
   border: none;
-  padding: 14px 27px;
-  border-radius: 30px;
+  border-radius: 40px;
+  padding: 15px 28px;
+  font: inherit;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
-  margin: 10px;
 }
-
 #yes {
-  background: #ff4f87;
+  background: #e23670;
   color: white;
+  box-shadow: 0 8px 20px rgba(226, 54, 112, 0.4);
+  transition: transform 0.25s;
 }
-
+#yes:hover { transform: scale(1.06); }
+#yes:focus-visible { outline: 3px solid #7d2448; outline-offset: 3px; }
 #no {
-  background: #eee;
-  color: #555;
+  background: #ffe3ec;
+  color: #a03a62;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#no.running {
+  position: fixed;
+  z-index: 5;
+  box-shadow: 0 6px 16px rgba(160, 40, 90, 0.3);
+  transition: left 0.3s ease-out, top 0.3s ease-out;
 }
 
 #message {
-  font-size: 19px;
-  font-weight: bold;
-  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #c42b62;
+}
+.pop { animation: pop 0.35s ease-out; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
 }
 
+@media (max-width: 420px) {
+  .card { padding: 30px 18px 24px; }
+  .buttons { gap: 10px; }
+  button { padding: 14px 20px; font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big-heart, .pop, #hearts svg { animation: none; }
+  #hearts svg { top: var(--still); }
+}
 </style>
 </head>
-
 <body>
 
-<div class="card">
+<div id="hearts" aria-hidden="true"></div>
 
-<div class="heart">❤️🥺❤️ To My Love, AASRITHA 💖</div>
-
-<h1>I'm Sorry, Nanna...</h1>
-
-<p>
-My dear Nanna, I don't know how to express
-everything in my heart, but I want you to
-know one thing...
-</p>
-
-<p>
-<strong>I LOVE YOU, AND I DON'T WANT TO LOSE YOU.</strong>
-</p>
-
-<div class="promise">
-
-<h3>Some promises from my heart 💗</h3>
-
-<p>
-🥺 Please forgive me, Nanna. I honestly never
-want to hurt you.</p>
-
-<p>
-❤️ I want you to be with me forever.
-Not just for today, but for every tomorrow.</p>
-
-<p>
-🫶 I promise to take good care of you,
-respect you and stand beside you.</p>
-
-<p>
-💖 I will never devalue you or make you
-feel that you are less important in my life.</p>
-
-<p>
-🌹 I want to see your smile every day
-and be the reason behind your happiness.</p>
-
-<p>
-🤗 No matter how difficult life gets,
-I want us to face it together.</p>
-
-</div>
-
-<h2>You are my angel, Nanna. 😇</h2>
-
-<p>
-I'm saying all this honestly, from the bottom
-of my heart. I don't promise to be perfect,
-but I promise to keep learning, understanding
-and becoming better for us.
-</p>
-
-<h2>Will you stay with me forever? 💍❤️</h2>
-
-<button id="yes" onclick="sayYes()">YES, FOREVER ❤️</button>
-
-<button id="no" onclick="sayNo()">NO 🙈</button>
-
-<div id="message"></div>
-
-<p style="font-size:13px;color:#d47794">
-Made with all my love, just for you. ❤️
-</p>
-
-</div>
+<main class="card" id="card">
+  <svg class="big-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg>
+  <p class="to">To my love,</p>
+  <h1>Aasritha</h1>
+  <p class="text">I'm sorry, Nanna. You are my angel and my favourite smile. Let me love you better, every single day.</p>
+  <h2>Will you stay with me forever? 💍</h2>
+  <div class="buttons">
+    <button id="yes" type="button">Yes, forever 🤍</button>
+    <button id="no" type="button" tabindex="-1">No 🙈</button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+</main>
 
 <script>
+// Change these messages to anything you like. Each one is shown once, in order.
+const messages = [
+  "Oops, it slipped away! Just like my heart when I met you. 💘",
+  "Your smile is still my favourite place in the world. 😊",
+  "I'm listening, Nanna. I always will. 🫶",
+  "One warm hug is waiting for you. It never expires. 🤗",
+  "You make ordinary days feel special. 🌸",
+  "I'd choose you again, in every lifetime. 💞",
+  "Was that a tiny smile? I think I saw one! 👀",
+  "Angry or happy, you're still the cutest. 🥰",
+  "I'll bring the chocolates, you bring that laugh. 🍫",
+  "Take all the time you need. I'm right here. 🌙",
+  "All my best days have you in them. ☀️",
+  "The No button got tired and went home. Only love is left! 💖"
+];
 
-function sayNo() {
-  const btn = document.getElementById("no");
-  const message = document.getElementById("message");
+const HEART = "M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z";
+const COLORS = ["#ffffff", "#ffffff", "#ff5c93", "#ffd9e6", "#f0437d"];
+const heartsBox = document.getElementById("hearts");
+const card = document.getElementById("card");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const message = document.getElementById("message");
+const random = (min, max) => min + Math.random() * (max - min);
 
-  btn.style.position = "fixed";
-  btn.style.left = Math.max(10,Math.random()*70) + "%";
-  btn.style.top = Math.max(10,Math.random()*75) + "%";
+function addHearts(count, fast) {
+  for (let i = 0; i < count; i++) {
+    const size = random(16, 52);
+    const time = fast ? random(4, 8) : random(11, 22);
+    const delay = fast ? random(0, 1.5) : -random(0, time);
+    heartsBox.insertAdjacentHTML("beforeend",
+      `<svg viewBox="0 0 24 24" width="${size}" height="${size}"
+        fill="${COLORS[i % COLORS.length]}"
+        style="left:${random(-2, 98)}%; opacity:${random(0.5, 0.95)};
+        --still:${random(0, 95)}%;
+        animation-duration:${time}s; animation-delay:${delay}s">
+        <path d="${HEART}"/></svg>`);
+  }
+}
+addHearts(window.innerWidth < 600 ? 26 : 50, false);
 
-  message.innerHTML =
-  "Please don't say that, my angel! 🥺💗<br>" +
-  "At least let me make you smile once! ❤️";
+function overlaps(x, y, w, h, el, gap) {
+  const r = el.getBoundingClientRect();
+  return x < r.right + gap && x + w > r.left - gap &&
+         y < r.bottom + gap && y + h > r.top - gap;
 }
 
-function sayYes() {
-  document.querySelector(".card").innerHTML = `
-    <div class="heart">💖💍🥹💖</div>
-    <h1>My Happiest Moment!!</h1>
-    <h2>You said YES, Nanna! ❤️</h2>
-    <p>
-    I wish I could hug you right now
-    and tell you how much you mean to me.
-    </p>
-    <p>
-    Thank you for giving us a chance.
-    I want to make you smile, care for you,
-    respect you and love you every single day.
-    </p>
-    <h2>Be my angel forever! 😇</h2>
-    <h1>I LOVE YOU SO MUCH! ❤️</h1>
-    <div class="heart">😘❤️💍❤️😘</div>
-  `;
-
-  document.body.style.background =
-  "linear-gradient(135deg,#ff8fb1,#ffe1eb)";
+// Try many random spots and keep the one that covers the least
+function findSpot(w, h, px, py) {
+  let best = null;
+  for (let i = 0; i < 60; i++) {
+    const x = random(10, document.documentElement.clientWidth - w - 10);
+    const y = random(10, window.innerHeight - h - 10);
+    let score = Math.random();
+    if (overlaps(x, y, w, h, yes, 12)) score += 100;
+    if (Math.hypot(x + w / 2 - px, y + h / 2 - py) < 130) score += 50;
+    for (const el of card.querySelectorAll("h1, h2, p, #message")) {
+      if (overlaps(x, y, w, h, el, 2)) score += 5;
+    }
+    if (!best || score < best.score) best = { x, y, score };
+  }
+  return best;
 }
 
+let step = 0;
+let lastMove = 0;
+
+function runAway(event) {
+  event.preventDefault();
+  if (Date.now() - lastMove < 350) return;
+  lastMove = Date.now();
+
+  message.innerHTML = `<span class="pop">${messages[step]}</span>`;
+  step++;
+  if (step >= messages.length) {
+    no.remove();
+    return;
+  }
+
+  const box = no.getBoundingClientRect();
+  if (!no.classList.contains("running")) {
+    no.style.left = box.left + "px";
+    no.style.top = box.top + "px";
+    no.classList.add("running");
+    document.body.appendChild(no);
+    no.getBoundingClientRect(); // lets the first move animate
+  }
+  const spot = findSpot(box.width, box.height, event.clientX, event.clientY);
+  no.style.left = spot.x + "px";
+  no.style.top = spot.y + "px";
+}
+
+// Laptop: runs when the mouse comes near. Phone: runs when she taps.
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") runAway(e); });
+no.addEventListener("pointerdown", runAway);
+
+// Keep the button on screen if the phone is rotated
+window.addEventListener("resize", () => {
+  if (!no.classList.contains("running") || !no.isConnected) return;
+  const spot = findSpot(no.offsetWidth, no.offsetHeight, -999, -999);
+  no.style.left = spot.x + "px";
+  no.style.top = spot.y + "px";
+});
+
+yes.addEventListener("click", () => {
+  no.remove();
+  card.innerHTML = `
+    <div class="pop">
+      <svg class="big-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg>
+      <p class="to">You said yes!</p>
+      <h1>Aasritha</h1>
+      <p class="text">Thank you, Nanna. You just made me the happiest person in the world. One big hug, coming your way. 🤗</p>
+      <h2>I love you, today and forever. 💖</h2>
+    </div>`;
+  window.scrollTo(0, 0);
+  addHearts(40, true);
+});
 </script>
-
 </body>
 </html>
